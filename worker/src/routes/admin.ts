@@ -151,11 +151,6 @@ const adminHtml = `<!DOCTYPE html>
     .status-answered {
       background: #22c55e;
     }
-    .refresh-info {
-      font-size: 0.75rem;
-      color: #666;
-      margin-bottom: 1rem;
-    }
     .actions {
       display: flex;
       gap: 0.5rem;
@@ -171,16 +166,14 @@ const adminHtml = `<!DOCTYPE html>
     <div class="tabs">
       <button class="tab active" data-tab="pending">Pending</button>
       <button class="tab" data-tab="answered">Answered</button>
+      <button class="btn btn-small" id="refresh-btn" style="margin-left: auto;">Refresh</button>
     </div>
-
-    <p class="refresh-info">Auto-refreshes every 5 seconds</p>
 
     <div id="messages"></div>
   </div>
 
   <script>
     let currentTab = 'pending';
-    let refreshInterval;
 
     function formatTime(timestamp) {
       const date = new Date(timestamp);
@@ -330,25 +323,10 @@ const adminHtml = `<!DOCTYPE html>
     // Initial load
     loadMessages();
 
-    // Auto-refresh when tab is active
-    function startRefresh() {
-      refreshInterval = setInterval(function() {
-        if (!document.hidden) {
-          loadMessages();
-        }
-      }, 5000);
-    }
-
-    document.addEventListener('visibilitychange', function() {
-      if (document.hidden) {
-        clearInterval(refreshInterval);
-      } else {
-        loadMessages();
-        startRefresh();
-      }
+    // Manual refresh button
+    document.getElementById('refresh-btn').addEventListener('click', function() {
+      loadMessages();
     });
-
-    startRefresh();
   </script>
 </body>
 </html>`;
