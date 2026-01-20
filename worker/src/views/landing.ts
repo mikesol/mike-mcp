@@ -177,15 +177,7 @@ export const landingHtml = `<!DOCTYPE html>
           <button class="tab" data-tab="codex">Codex</button>
         </div>
         <div class="tab-content active" data-tab="claude-code">
-          <p style="margin-bottom: 1rem; color: var(--color-base-400); font-size: 0.9375rem;">Add to <code>~/.claude/settings.json</code>:</p>
-          <div class="code-block">{
-  <span class="key">"mcpServers"</span>: {
-    <span class="key">"mike"</span>: {
-      <span class="key">"type"</span>: <span class="string">"http"</span>,
-      <span class="key">"url"</span>: <span class="string">"https://mikemcp.dev/mcp"</span>
-    }
-  }
-}</div>
+          <div class="code-block">claude mcp add --transport http mike https://mikemcp.dev/mcp</div>
         </div>
         <div class="tab-content" data-tab="cursor">
           <p style="margin-bottom: 1rem; color: var(--color-base-400); font-size: 0.9375rem;">Add to <code>~/.cursor/mcp.json</code>:</p>
