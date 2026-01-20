@@ -84,6 +84,36 @@ export const landingHtml = `<!DOCTYPE html>
       font-size: 0.9375rem;
       line-height: 1.6;
     }
+    .tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .tab {
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      color: var(--color-base-500);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab:hover {
+      color: var(--color-base-300);
+    }
+    .tab.active {
+      color: var(--color-white);
+      border-bottom-color: var(--color-white);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
     .code-block {
       background: var(--color-base-950);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -101,29 +131,6 @@ export const landingHtml = `<!DOCTYPE html>
     }
     .code-block .string {
       color: var(--color-white);
-    }
-    .steps {
-      list-style: none;
-      padding: 0;
-    }
-    .steps li {
-      color: var(--color-base-400);
-      font-size: 0.9375rem;
-      padding: 0.5rem 0;
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-    .steps li::before {
-      content: counter(step);
-      counter-increment: step;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--color-base-500);
-      min-width: 1rem;
-    }
-    .steps {
-      counter-reset: step;
     }
     code {
       background: var(--color-base-800);
@@ -158,34 +165,66 @@ export const landingHtml = `<!DOCTYPE html>
     <div class="wrapper">
       <div class="hero">
         <h1>Mike MCP</h1>
-        <p class="subtitle">Ask Mike questions directly from Claude Code. Mike answers when he's available.</p>
+        <p class="subtitle">Ask Mike questions from your favorite agent.</p>
       </div>
 
       <div class="section">
         <h2 class="section-title">Setup</h2>
-        <p style="margin-bottom: 1rem;">Add to your <code>.mcp.json</code>:</p>
-        <div class="code-block">
-{
-  <span class="key">"mike"</span>: {
-    <span class="key">"type"</span>: <span class="string">"http"</span>,
-    <span class="key">"url"</span>: <span class="string">"https://mikemcp.dev/mcp"</span>
+        <div class="tabs">
+          <button class="tab active" data-tab="claude-code">Claude Code</button>
+          <button class="tab" data-tab="cursor">Cursor</button>
+          <button class="tab" data-tab="vscode">VS Code</button>
+          <button class="tab" data-tab="codex">Codex</button>
+        </div>
+        <div class="tab-content active" data-tab="claude-code">
+          <p style="margin-bottom: 1rem; color: var(--color-base-400); font-size: 0.9375rem;">Add to <code>~/.claude/settings.json</code>:</p>
+          <div class="code-block">{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"mike"</span>: {
+      <span class="key">"type"</span>: <span class="string">"http"</span>,
+      <span class="key">"url"</span>: <span class="string">"https://mikemcp.dev/mcp"</span>
+    }
   }
 }</div>
+        </div>
+        <div class="tab-content" data-tab="cursor">
+          <p style="margin-bottom: 1rem; color: var(--color-base-400); font-size: 0.9375rem;">Add to <code>~/.cursor/mcp.json</code>:</p>
+          <div class="code-block">{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"mike"</span>: {
+      <span class="key">"type"</span>: <span class="string">"http"</span>,
+      <span class="key">"url"</span>: <span class="string">"https://mikemcp.dev/mcp"</span>
+    }
+  }
+}</div>
+        </div>
+        <div class="tab-content" data-tab="vscode">
+          <p style="margin-bottom: 1rem; color: var(--color-base-400); font-size: 0.9375rem;">Add to VS Code settings (<code>Ctrl+Shift+P</code> → MCP: Edit Configuration):</p>
+          <div class="code-block">{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"mike"</span>: {
+      <span class="key">"type"</span>: <span class="string">"http"</span>,
+      <span class="key">"url"</span>: <span class="string">"https://mikemcp.dev/mcp"</span>
+    }
+  }
+}</div>
+        </div>
+        <div class="tab-content" data-tab="codex">
+          <p style="margin-bottom: 1rem; color: var(--color-base-400); font-size: 0.9375rem;">Add to <code>~/.codex/config.json</code>:</p>
+          <div class="code-block">{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"mike"</span>: {
+      <span class="key">"type"</span>: <span class="string">"http"</span>,
+      <span class="key">"url"</span>: <span class="string">"https://mikemcp.dev/mcp"</span>
+    }
+  }
+}</div>
+        </div>
       </div>
 
       <div class="section">
         <h2 class="section-title">Usage</h2>
-        <div class="code-block">/mike What's the best way to learn a new programming language?</div>
-      </div>
-
-      <div class="section">
-        <h2 class="section-title">How it works</h2>
-        <ol class="steps">
-          <li>You ask a question</li>
-          <li>Mike sees it on his dashboard</li>
-          <li>Mike answers</li>
-          <li>Claude gives you the response</li>
-        </ol>
+        <div class="code-block">Ask Mike what's the best way to learn Haskell.</div>
       </div>
     </div>
   </main>
@@ -195,5 +234,17 @@ export const landingHtml = `<!DOCTYPE html>
       <a href="https://github.com/mikesol/mike-mcp">GitHub</a>
     </div>
   </footer>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.dataset.tab;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelector('.tab-content[data-tab="' + tabId + '"]').classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>`;
