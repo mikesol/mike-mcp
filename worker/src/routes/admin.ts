@@ -199,6 +199,14 @@ const adminHtml = `<!DOCTYPE html>
     }
 
     async function loadMessages() {
+      // Save any in-progress answers before refresh
+      const savedAnswers = {};
+      document.querySelectorAll('.answer-input').forEach(function(textarea) {
+        if (textarea.value.trim()) {
+          savedAnswers[textarea.id] = textarea.value;
+        }
+      });
+
       try {
         const endpoint = currentTab === 'pending'
           ? '/api/messages?status=pending'
@@ -206,13 +214,14 @@ const adminHtml = `<!DOCTYPE html>
 
         const res = await fetch(endpoint);
         const data = await res.json();
-        renderMessages(data.messages);
+        renderMessages(data.messages, savedAnswers);
       } catch (error) {
         console.error('Failed to load messages:', error);
       }
     }
 
-    function renderMessages(messages) {
+    function renderMessages(messages, savedAnswers) {
+      savedAnswers = savedAnswers || {};
       const container = document.getElementById('messages');
 
       if (messages.length === 0) {
@@ -244,6 +253,14 @@ const adminHtml = `<!DOCTYPE html>
             '</div>';
         }
       }).join('');
+
+      // Restore any saved answers
+      Object.keys(savedAnswers).forEach(function(id) {
+        const textarea = document.getElementById(id);
+        if (textarea) {
+          textarea.value = savedAnswers[id];
+        }
+      });
     }
 
     function escapeHtml(text) {
