@@ -94,6 +94,7 @@ export const landingHtml = `<!DOCTYPE html>
       overflow-x: auto;
       color: var(--color-base-300);
       line-height: 1.6;
+      white-space: pre;
     }
     .code-block .key {
       color: var(--color-base-400);
@@ -167,7 +168,7 @@ export const landingHtml = `<!DOCTYPE html>
 {
   <span class="key">"mike"</span>: {
     <span class="key">"type"</span>: <span class="string">"http"</span>,
-    <span class="key">"url"</span>: <span class="string">"https://mike-mcp.mike-solomon.workers.dev/mcp"</span>
+    <span class="key">"url"</span>: <span class="string">"https://mikemcp.dev/mcp"</span>
   }
 }</div>
       </div>

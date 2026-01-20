@@ -152,7 +152,7 @@ async function handleToolCall(
           text: JSON.stringify({
             message_id: messageId,
             status: 'pending',
-            check_url: `https://mikemcp.dev/api/check/${messageId}`,
+            check_url: `https://mikemcp.dev/api/check/${messageId}`
           }),
         },
       ],

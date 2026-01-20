@@ -1,6 +1,8 @@
 {
-  "mike": {
-    "type": "http",
-    "url": "https://mikemcp.dev/mcp"
+  "mcpServers": {
+    "mike": {
+      "type": "http",
+      "url": "https://mikemcp.dev/mcp"
+    }
   }
 }
