@@ -1,0 +1,14 @@
+name = "mike-mcp"
+main = "src/index.ts"
+compatibility_date = "2024-05-12"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "mike-mcp-db"
+database_id = "5c78d4a2-5975-4625-87e3-24a8fc80b556"
+
+# Custom domain (configure in CF dashboard)
+# routes = [
+#   { pattern = "mikemcp.dev/*", zone_name = "mikemcp.dev" }
+# ]
